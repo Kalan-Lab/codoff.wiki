@@ -23,10 +23,10 @@ embedded _crt_ instance as the focal gene cluster:
 
 ```bash
 # run codoff for crt (BGC encoding for staphyloxanthin) found in chromosome:
-codoff -b Sw_LK413/NZ_JALXLO020000001.1.region001.gbk -g Sw_LK413/LK413.gbk -p -o crt_in_chromosome.txt
+codoff -f Sw_LK413/NZ_JALXLO020000001.1.region001.gbk -g Sw_LK413/LK413.gbk -o crt_in_chromosome.txt
 
 # run codoff for crt (BGC encoding for staphyloxanthin) found in plasmid:
-codoff -b Sw_LK413/NZ_JALXLO020000002.1.region001.gbk -g Sw_LK413/LK413.gbk -p -o crt_in_plasmid.txt
+codoff -f Sw_LK413/NZ_JALXLO020000002.1.region001.gbk -g Sw_LK413/LK413.gbk -o crt_in_plasmid.txt
 ```
 
 The `crt_in_chromsome.txt` should contain the following results:
