@@ -1,4 +1,4 @@
-Uncompress the example results (trimmed down to save space) from this git repo for Staphylococcus warneri st. 413:
+Uncompress the example inputs (trimmed down to save space) from this git repo for Staphylococcus warneri st. 413:
 
 ```bash
 # within codoff git repo
