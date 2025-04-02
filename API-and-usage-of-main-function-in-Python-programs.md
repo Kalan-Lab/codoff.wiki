@@ -1,41 +1,38 @@
-> [!WARNING]
-> This page is in progress and pertains to a new version of codoff yet to be released.
+The main functions in codoff are `codoff_main_coords` and `codoff_main_gbk`. These can be called upon as functions in Python.
 
-The main function in codoff, `codoff_main`, can be called upon as a function in Python.
+## API  
 
-```
-This function computes codon usage differences for a focal 
-region with the background genomic context. The function 
-computes the codon frequencies for the focal region and the 
-background genome, and then computes the cosine distance 
-between the two distributions. The function also computes 
-an empirical P-value for the observed cosine distance by 
-simulating a distribution of cosine distances for 10,000
-random permutations where gene order is shuffled.
+### codoff_main_coords(full_genome_file, focal_scaffold, focal_start_coord, outfile=*None*, plot_outfile=*None*, verbose=*True*)
 
-The function also computes Spearman's rho for the two 
-distributions and can plot the distribution of cosine 
-distances from simulations.
-```
+*A full genome file can be provided in either GenBank or FASTA format. If the latter, pyrodigal is used for gene calling, so it only works for bacteria. Afterwards, coordinates provided by users for the focal region of interest are used to partition which locus tags for CDS features belong to the focal region and which belong to the background genome. It calls the private function _stat_calc_and_simulation() to  perform the main statistical calculations and simulations used for inference of the empirical P-value.*
 
-## API
+| Argument | Type | Description | 
+| -------- | -------- | ---------- | 
+| `full_genome_file`| str | The path to the full genome file in GenBank or format. [_Required_]. |
+| `focal_scaffold`|  str | The scaffold identifier for the focal region. [_Required_]. | 
+| `focal_start_coord` | int | The start coordinate for the focal region. [_Required_]. | 
+| `focal_end_coord` | int | The end coordinate for the focal region. [_Required_]. | 
+| `outfile` | str | The path to the output file [_Default is `None`_]. | 
+| `plot_outfile` | str | The path to the plot output file. If not provided, no plot will be made [_Default is `None`_]. |
+| `verbose` | bool | Whether to print progress messages to stderr [_Default is `True`_]. |
 
-  
+### codoff_main_gbk(full_genome_file, focal_genbank_files, outfile=*None*, plot_outfile=*None*, focal verbose=*True*)
 
-The `codoff_main()` function can take in 8 arguments:
+| Argument | Type | Description | 
+| -------- | -------- | ---------- | 
+| `full_genome_file`| str | The path to the full genome file in GenBank format. [_Required_]. |
+| `focal_genbank_files`| list | A list of paths to GenBank files corresponding to the focal region. Note, these should ***not*** be multiple independent BGCs, rather, the ability to take multiple focal region GenBanks is to allow for fragmented pieces of the same BGC due to assembly incompleteness. [_Required]. |
+| `outfile` | str | The path to the output file [_Default is `None`_]. | 
+| `plot_outfile` | str | The path to the plot output file. If not provided, no plot will be made [_Default is `None`_]. |
+| `verbose` | bool | Whether to print progress messages to stderr [_Default is `True`_]. |
 
-* `full_genome_file`: **type str**. The path to the full genome file in GenBank format. [_Required_]
-* `focal_scaffold`: **type str**. The scaffold identifier for the focal region [_Default is `None`_].
-* `focal_start_coord`: **type int**. The start coordinate for the focal region [_Default is `None`_]. 
-* `focal_end_coord`: **type int**. The end coordinate for the focal region [_Default is `None`_].
-* `focal_genbank_files`: **type list**. A list of paths to GenBank files corresponding to the focal region. Note, these should not be multiple independent BGCs, rather, the ability to take multiple arguments is meant 
-* `outfile`: **type str**. The path to the output file [_Default is `None`_].
-* `plot_outfile`: **type str**. The path to the plot output file. If not provided, no plot will be made [_Default is `None`_].
-* `verbose`: **type bool**. Whether to print progress messages to stderr [_Default is `True`_].
+## Results
 
-It will return a **dictionary** with the following attributes:
+Both functions will return a **dictionary** with the following attributes:
 
-* ``:
+| Key | Value |
+| ---- |  ----| 
+| 
 
 ## Usage examples
 
