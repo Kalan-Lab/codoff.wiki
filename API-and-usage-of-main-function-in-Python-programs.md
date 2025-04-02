@@ -18,6 +18,8 @@ The main functions in codoff are `codoff_main_coords` and `codoff_main_gbk`. The
 
 ### codoff_main_gbk(full_genome_file, focal_genbank_files, outfile=*None*, plot_outfile=*None*, focal verbose=*True*)
 
+*A full genome and a specific region must each be provided in GenBank format, with locus_tags overlapping. locus_tags in the focal region GenBank that are not in the full genome GenBank will be ignored. It calls the private function _stat_calc_and_simulation() to perform the main statistical calculations and simulations used for inference of the empirical P-value.*
+
 | Argument | Type | Description | 
 | -------- | -------- | ---------- | 
 | `full_genome_file`| str | The path to the full genome file in GenBank format. [_Required_]. |
