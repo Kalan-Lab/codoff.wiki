@@ -57,7 +57,7 @@ scaffold = 'ABC0001.1' # should match the header of some sequence in the FASTA u
 start_coord = 10051
 end_coord = 95060
 
-result = codoff.codoff_main_gbk(full_genome_gbk, scaffold, start, end)
+result = codoff.codoff_main_gbk(full_genome_gbk, scaffold, start_coord, end_coord)
 ```
 
 #### codoff_main_gbk():
