@@ -50,14 +50,14 @@ import os
 import sys
 from codoff import codoff
 
-antismash_bgc_gbk = 'Some_Genome.fna' # nucleotide FASTA file (can be multi-FASTA) 
+genome_fna = 'Some_Genome.fna' # nucleotide FASTA file (can be multi-FASTA) 
 
 # provide coordinate information for region of interest (e.g. BGC, etc.) 
 scaffold = 'ABC0001.1' # should match the header of some sequence in the FASTA until the first space.
 start_coord = 10051
 end_coord = 95060
 
-result = codoff.codoff_main_gbk(full_genome_gbk, scaffold, start_coord, end_coord)
+result = codoff.codoff_main_coords(genome_fna, scaffold, start_coord, end_coord)
 ```
 
 #### codoff_main_gbk():
