@@ -1,7 +1,18 @@
-Welcome to the codoff wiki!
+# Investigating multiple BGCs from *Corynebacterium simulans*
 
+Here, we will take a closer look at the testing dataset included as part of codoff.
+
+If you haven't already, first uncompress the testing dataset:
+
+```bash
+
+```
+
+Then, unlike the `run_tests.sh` script, we can directly just invoke `antismash_codoff` to run `codoff` on all BGCs predicted for this genome.
 
 <!--
+*Legacy for previous showcase for versions <=1.2.2.*
+
 # Examples of inferring codon usage differences for the crt operon in a chromosomal and plasmid context
 
 Uncompress the example inputs (trimmed down to save space) from this git repo for Staphylococcus warneri st. 413:
